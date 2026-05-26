@@ -1,0 +1,42 @@
+/* Estilos globales: Tailwind + tokens de marca + fuente Graphik.
+   SOLO Tailwind: no se crean .css por componente. Este es el unico CSS. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Graphik es una fuente comercial (Commercial Type), NO gratuita.
+   Coloca los .woff2 con licencia en /public/fonts y activa estos @font-face.
+   Sin licencia, la pila system-ui de respaldo se aplica sola. */
+@font-face {
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Regular-Web.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Medium-Web.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Semibold-Web.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+:root {
+  --color-primary: #7F0FFF;
+  --color-primary-dark: #51009F;
+  --color-secondary: #FF9F32;
+  --color-accent: #C12B5A;
+  --color-ink: #2C3131;
+}
+
+@layer base {
+  html { font-family: 'Graphik', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  body { @apply bg-white text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-semibold text-ink; }
+}
+
+@layer components {
+  .focus-brand { @apply outline-none ring-2 ring-primary-400 ring-offset-2 ring-offset-white; }
+}
